@@ -12,6 +12,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from './components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from './components/ui/dropdown-menu';
 
 const MODES = [
   'Random',
@@ -119,12 +125,12 @@ function App() {
   };
 
   return (
-    <div className={`${isDarkMode ? 'dark' : ''} min-h-screen w-full flex flex-col justify-center items-center bg-amber-50 dark:bg-[#0b0f19] transition-colors duration-300 px-4 py-10`}>
-      <main className="w-full max-w-[600px] bg-white dark:bg-slate-800 rounded-xl shadow-[0_20px_40px_rgba(245,158,11,0.15)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] border-[8px] border-white dark:border-slate-800 p-8 sm:p-10 text-center transition-all duration-300">
+    <div className={`${isDarkMode ? 'dark' : ''} min-h-screen w-full flex flex-col justify-center items-center bg-amber-50 dark:bg-[#0b0f19] transition-colors duration-300 px-4 py-6 sm:py-10`}>
+      <main className="w-full max-w-[600px] bg-white dark:bg-slate-800 rounded-xl shadow-[0_20px_40px_rgba(245,158,11,0.15)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] border-[4px] sm:border-[8px] border-white dark:border-slate-800 p-5 sm:p-10 text-center transition-all duration-300">
 
         {/* Header Row */}
         <div className="flex justify-between items-center mb-6 gap-4">
-          <h1 className="text-[28px] sm:text-[22px] font-bold text-amber-900 dark:text-slate-100 flex items-center gap-2 text-left m-0">
+          <h1 className="text-lg sm:text-[22px] md:text-[26px] font-bold text-amber-900 dark:text-slate-100 flex items-center gap-2 text-left m-0">
             <span>TMKOC Episode Picker</span>
             <span>🎬</span>
           </h1>
@@ -133,7 +139,7 @@ function App() {
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="rounded-md px-4 py-2 text-indigo-500 hover:bg-indigo-100 hover:text-indigo-700 bg-white/50 shadow-sm border border-indigo-100 dark:bg-slate-800/50 dark:border-slate-700 dark:hover:bg-slate-800 dark:text-indigo-400"
+                  className="rounded-md px-3 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base text-indigo-500 hover:bg-indigo-100 hover:text-indigo-700 bg-white/50 shadow-sm border border-indigo-100 dark:bg-slate-800/50 dark:border-slate-700 dark:hover:bg-slate-800 dark:text-indigo-400"
                 >
                   <span className="font-bold text-md">Help</span>
                 </Button>
@@ -165,22 +171,55 @@ function App() {
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-8">
-          {MODES.map((mode) => (
-            <Button
-              key={mode}
-              onClick={() => setActiveTab(mode)}
-              variant={activeTab === mode ? 'default' : 'secondary'}
-              className={`h-auto font-bold px-[18px] py-2.5 rounded-full cursor-pointer transition-all duration-200 border-0 shadow-none
-                ${activeTab === mode
-                  ? 'bg-amber-400 text-amber-800 shadow-[0_6px_12px_rgba(245,158,11,0.3)] hover:bg-amber-500'
-                  : 'bg-amber-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 hover:bg-amber-200 dark:hover:bg-slate-600 hover:text-amber-900 dark:hover:text-slate-100 hover:-translate-y-px'
-                }`}
-            >
-              {mode}
-            </Button>
-          ))}
+        {/* Modes Select - Desktop Tab Pills vs Mobile Custom Dropdown Menu */}
+        <div className="relative mb-8 w-full flex justify-center">
+          {/* Desktop view: Pill row layout */}
+          <div className="hidden md:flex md:flex-wrap md:justify-center gap-2.5 w-full">
+            {MODES.map((mode) => (
+              <Button
+                key={mode}
+                onClick={() => setActiveTab(mode)}
+                variant={activeTab === mode ? 'default' : 'secondary'}
+                className={`h-auto font-bold px-[18px] py-2.5 rounded-full cursor-pointer transition-all duration-200 border-0 shadow-none
+                  ${activeTab === mode
+                    ? 'bg-amber-400 text-amber-800 shadow-[0_6px_12px_rgba(245,158,11,0.3)] hover:bg-amber-500'
+                    : 'bg-amber-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 hover:bg-amber-200 dark:hover:bg-slate-600 hover:text-amber-900 dark:hover:text-slate-100 hover:-translate-y-px'
+                  }`}
+              >
+                {mode}
+              </Button>
+            ))}
+          </div>
+
+          {/* Mobile view: Compact select dropdown showing only active mode with menu indicator */}
+          <div className="flex md:hidden flex-col items-center w-full max-w-[280px]">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="default"
+                  className="w-full h-auto font-bold px-[18px] py-3 rounded-full cursor-pointer transition-all duration-200 border-0 bg-amber-400 text-amber-800 shadow-[0_6px_12px_rgba(245,158,11,0.3)] hover:bg-amber-500 flex items-center justify-between gap-2"
+                >
+                  <span>{activeTab}</span>
+                  <span className="text-[10px]">▼</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-[280px] bg-white dark:bg-slate-800 border-2 border-amber-200 dark:border-slate-700 rounded-xl p-1 shadow-xl z-20 flex flex-col gap-0.5 mt-1 overflow-hidden">
+                {MODES.map((mode) => (
+                  <DropdownMenuItem
+                    key={mode}
+                    onClick={() => setActiveTab(mode)}
+                    className={`w-full text-center justify-center px-5 py-3 text-sm font-bold transition-colors border-0 cursor-pointer rounded-lg
+                      ${activeTab === mode
+                        ? 'bg-amber-100 dark:bg-slate-700 text-amber-900 dark:text-slate-100'
+                        : 'bg-transparent text-slate-500 dark:text-slate-400 hover:bg-amber-50/50 dark:hover:bg-slate-700/40 hover:text-amber-950 dark:hover:text-slate-200'
+                      }`}
+                  >
+                    {mode}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
 
         {/* Controls Card */}
