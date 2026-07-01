@@ -17,6 +17,7 @@ import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { google } from 'googleapis';
+import { MATCHERS } from './const.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '..');
@@ -56,21 +57,6 @@ Options:
   -h, --help      Show this help message
 `);
 }
-
-const MATCHERS = [
-    /episode\s{0,2}(\d+)/i,
-    /ep\s{0,2}(\d+)/i,
-    /ep\s?-\s?(\d+)/i,
-    /episode - (\d+)/i,
-    /FE (\d+)/i,
-    /(\d+) - Full Episode/i,
-    /Episodes No - (\d+)/i,
-    /Episode No - (\d+)/i,
-    /Episode No: (\d+)/i,
-    /Episode No -(\d+)/i,
-    /Episode - (\d+)/i,
-    /EPISODE ! (\d+)/i
-];
 
 function getEpisodeNumberFromTitle(title) {
     if (!title) return null;
