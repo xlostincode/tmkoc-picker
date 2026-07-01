@@ -125,8 +125,13 @@ function App() {
   };
 
   return (
-    <div className={`${isDarkMode ? 'dark' : ''} min-h-screen w-full flex flex-col justify-center items-center bg-amber-50 dark:bg-[#0b0f19] transition-colors duration-300 px-4 py-6 sm:py-10`}>
-      <main className="w-full max-w-[600px] bg-white dark:bg-slate-800 rounded-xl shadow-[0_20px_40px_rgba(245,158,11,0.15)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] border-[4px] sm:border-[8px] border-white dark:border-slate-800 p-5 sm:p-10 text-center transition-all duration-300">
+    <div
+      className={`${isDarkMode ? 'dark' : ''} relative min-h-screen w-full flex flex-col justify-center items-center px-4 py-6 sm:py-10`}
+      style={{ backgroundImage: "url('/images/gd_bg.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+    >
+      {/* Backdrop blur overlay */}
+      <div className="absolute inset-0 backdrop-blur-sm bg-white/30 dark:bg-black/40 transition-colors duration-300" />
+      <main className="relative z-10 w-full max-w-[600px] bg-white dark:bg-slate-800 rounded-xl shadow-[0_20px_40px_rgba(245,158,11,0.15)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] border-[4px] sm:border-[8px] border-white dark:border-slate-800 p-5 sm:p-10 text-center transition-all duration-300">
 
         {/* Header Row */}
         <div className="flex justify-between items-center mb-6 gap-4">
@@ -346,13 +351,13 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-8 text-sm font-medium text-slate-400 dark:text-slate-500">
+      <footer className="relative z-10 mt-8 text-sm font-medium text-slate-600 dark:text-slate-200">
         Made with ❤️ by{' '}
-        <a href="https://github.com/xlostincode" target="_blank" rel="noreferrer" className="text-amber-900 dark:text-slate-300 no-underline font-bold hover:underline">
+        <a href="https://github.com/xlostincode" target="_blank" rel="noreferrer" className="text-amber-900 dark:text-slate-100 no-underline font-bold hover:underline">
           Vihar
         </a>{' '}
         •{' '}
-        <a href="https://github.com/xlostincode/tmkoc-picker" target="_blank" rel="noreferrer" className="text-amber-900 dark:text-slate-300 no-underline font-bold hover:underline">
+        <a href="https://github.com/xlostincode/tmkoc-picker" target="_blank" rel="noreferrer" className="text-amber-900 dark:text-slate-100 no-underline font-bold hover:underline">
           Source code
         </a>
       </footer>
